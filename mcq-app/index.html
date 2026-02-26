@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Master | Interactive MCQ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="screen active">
+            <header class="hero">
+                <h1>AI Quiz Master</h1>
+                <p>Generate a custom quiz on any topic using AI</p>
+            </header>
+
+            <form id="quiz-setup-form" class="glass-card">
+                <div class="form-group">
+                    <label for="topic">Quiz Topic</label>
+                    <input type="text" id="topic" name="topic" placeholder="e.g., Quantum Physics, 80s Pop Culture"
+                        required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="number">Number of Questions</label>
+                        <input type="number" id="number" name="number" min="1" max="20" value="5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty" name="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="start-btn" class="primary-btn">Generate Quiz</button>
+            </form>
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-screen" class="screen">
+            <div class="glass-card centered">
+                <div class="loader"></div>
+                <h2>Generating your quiz...</h2>
+                <p>Consulting the AI universe for the best questions.</p>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="stats">
+                    <span id="question-counter">Question 1/5</span>
+                    <span id="current-score">Score: 0</span>
+                </div>
+            </div>
+
+            <div id="question-container" class="question-card glass-card">
+                <!-- Question content injected here -->
+            </div>
+
+            <div class="quiz-controls">
+                <button id="next-btn" class="primary-btn hidden">Next Question</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen">
+            <div class="glass-card centered">
+                <div class="result-badge" id="result-badge">
+                    <!-- Icon or score circle -->
+                </div>
+                <h2 id="result-title">Quiz Complete!</h2>
+                <div class="final-score-container">
+                    <span class="label">Your Final Score</span>
+                    <span id="final-score" class="score">0/5</span>
+                </div>
+                <p id="result-message">Great job! Keep learning.</p>
+                <button id="restart-btn" class="primary-btn">Start New Quiz</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
